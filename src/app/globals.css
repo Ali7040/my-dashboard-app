@@ -1,26 +1,215 @@
+/* app/globals.css */
+
+/* Note: The @import and @tailwind directives should remain at the top of the file */
 @import "tailwindcss";
+@import "tw-animate-css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* --- Light Theme Colors --- */
+  --background: #E0EDF6; /* Base background color */
+  --foreground: oklch(0.145 0 0); /* Dark text */
+
+  /* Card */
+  --card: #F5F3F4; /* Chatbot card background */
+  --card-foreground: oklch(0.145 0 0);
+
+  /* Popover */
+  --popover: #D5E7F4; /* Navbar color */
+  --popover-foreground: oklch(0.145 0 0);
+
+  /* Primary */
+  --primary: #5e82f3; /* Right sidebar color */
+  --primary-foreground: oklch(0.985 0 0); /* Light text on primary */
+
+  /* Secondary */
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+
+  /* Muted */
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+
+  /* Accent */
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+
+  /* Destructive */
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(1 0 0);
+
+  /* Border & Input */
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+
+  /* Ring */
+  --ring: oklch(0.708 0 0);
+
+  
+   --switch-thumb-light: 11 126 250;
+
+  /* Chart Colors */
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+
+  /* Radius */
+  --radius: 0.625rem;
+
+  /* Sidebar Specific */
+  --sidebar: #5e82f3; /* Right sidebar color */
+  --sidebar-foreground: oklch(0.145 0 0); /* Dark text */
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+  /* --- End Light Theme Colors --- */
+}
+
+.dark {
+  /* --- Updated Dark Theme Colors --- */
+  /* Base Background */
+  --background: #1d1638; /* Your specified base background color */
+  --foreground: oklch(0.95 0 0); /* Lighter foreground for better contrast on dark */
+
+  /* Card */
+  --card: #271756; /* Use right sidebar color for cards */
+  --card-foreground: oklch(0.95 0 0);
+
+  /* Popover */
+  --popover: #1F1538; /* Use navbar color for popovers */
+  --popover-foreground: oklch(0.95 0 0);
+
+  /* Primary (often used for buttons, active states) */
+  --primary: oklch(0.7 0.2 264); /* A lighter purple for better visibility */
+  --primary-foreground: oklch(0.1 0 0); /* Dark text on light primary */
+
+  /* Secondary */
+  --secondary: #271756; /* Use right sidebar color */
+  --secondary-foreground: oklch(0.95 0 0);
+
+  /* Muted */
+  --muted: #2a1f4d; /* Slightly lighter than background */
+  --muted-foreground: oklch(0.7 0 0); /* Softer text color */
+
+  /* Accent */
+  --accent: #322067; /* Another shade for accents */
+  --accent-foreground: oklch(0.95 0 0);
+
+  /* Destructive */
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(1 0 0);
+
+  /* Border & Input */
+  --border: #3a2a7a; /* A border color that fits the scheme */
+  --input: #3a2a7a; /* Same as border */
+
+  /* Ring (focus, etc.) */
+  --ring: oklch(0.6 0.2 264); /* Match primary hue for consistency */
+
+  /* Chart Colors (kept from your original, adjust if needed) */
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+
+  /* Sidebar Specific */
+  --sidebar: #271756; /* Your specified right sidebar background */
+  --sidebar-foreground: oklch(0.95 0 0);
+  --sidebar-primary: oklch(0.7 0.2 264); /* Match main primary */
+  --sidebar-primary-foreground: oklch(0.1 0 0); /* Match main primary-foreground */
+  --sidebar-accent: #322067; /* Match main accent */
+  --sidebar-accent-foreground: oklch(0.95 0 0);
+  --sidebar-border: #3a2a7a; /* Match main border */
+  --sidebar-ring: oklch(0.6 0.2 264); /* Match main ring */
+
+  /* --- End Updated Dark Theme Colors --- */
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+   --sidebar-gradient-start: 255 255 255; /* White in RGB (for better Tailwind compatibility) */
+  --sidebar-gradient-end: 244 249 252;  /* Light blueish gray */
+  --chatbot-card-bg: #F8F2F4; 
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* In your globals.css, outside of any theme blocks, at the top level */
+@layer components {
+  /* 
+    Target the thumb of the Switch component when it's checked.
+    This assumes the shadcn/ui Switch uses a span or similar element for the thumb.
+    The .light-theme-switch class will be added to the Switch component in the JSX.
+  */
+  .light-theme-switch[data-state='unchecked'] > * {
+    /* 
+      The shadcn/ui Switch component might use different variable names internally.
+      Common ones are --radix-switch-thumb or --tw-switch-thumb.
+      We'll try the Tailwind one first, as it's common in newer shadcn versions.
+    */
+    background-color: rgb(var(--switch-thumb-light)) !important; /* Use the new variable */
+  }
+
+  /* 
+    Alternative selector if the above doesn't work.
+    Inspect the Switch element in your browser's DevTools to find the exact class/element.
+    This is a more generic attempt to override the thumb color.
+  */
+  .light-theme-switch[data-state='checked'] .dark\:bg-white {
+    background-color: rgb(var(--switch-thumb-light)) !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
 }
